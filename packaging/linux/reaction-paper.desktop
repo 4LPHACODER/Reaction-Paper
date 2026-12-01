@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Reaction Paper
+Comment=AI-powered facial expression reaction game
+Exec=ReactionPaper
+Icon=reaction-paper
+Terminal=false
+Categories=Game;Application;
+StartupWMClass=ReactionPaper

@@ -1,0 +1,1 @@
+Original synthetic UI beeps generated locally via `scripts/generate_sfx.py` (sine-wave WAV, no third-party samples).

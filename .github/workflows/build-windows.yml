@@ -1,0 +1,68 @@
+name: Build Windows
+
+# Produces native Windows artifacts on windows-latest.
+# Fedora/Linux hosts cannot cross-compile a real .exe.
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_mode:
+        description: Windows build mode
+        required: true
+        default: onedir
+        type: choice
+        options:
+          - onedir
+          - onefile
+          - all
+      create_installer:
+        description: Generate Windows installer (requires Inno Setup on runner)
+        required: true
+        default: false
+        type: boolean
+      skip_tests:
+        description: Skip pytest before packaging
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11 x64
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          architecture: x64
+
+      - name: Setup Windows build environment
+        shell: pwsh
+        run: |
+          .\windows_build\setup.ps1
+
+      - name: Build
+        shell: pwsh
+        run: |
+          $mode = "${{ inputs.build_mode }}"
+          if ($mode -eq "onedir") { $m = "Onedir" }
+          elseif ($mode -eq "onefile") { $m = "Onefile" }
+          else { $m = "All" }
+          $args = @("-Mode", $m)
+          if ("${{ inputs.skip_tests }}" -eq "true") { $args += "-SkipTests" }
+          if ("${{ inputs.create_installer }}" -eq "true") { $args += "-CreateInstaller" }
+          & .\windows_build\build.ps1 @args
+
+      - name: Upload releases
+        uses: actions/upload-artifact@v4
+        with:
+          name: reaction-paper-windows-releases
+          path: |
+            windows_build/releases/
+            windows_build/logs/
+          if-no-files-found: warn

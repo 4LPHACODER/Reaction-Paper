@@ -1,0 +1,3 @@
+# Runtime dependencies for Windows packaging (do not install opencv-python —
+# OpenCV is provided via mediapipe's opencv-contrib-python wheel).
+-r ../requirements.txt

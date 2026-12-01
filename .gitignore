@@ -1,0 +1,88 @@
+# Environment and secrets
+.env
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+*.egg
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Application storage and models
+storage/logs/*.log
+storage/logs/*.log.*
+!storage/logs/.gitkeep
+models/*.task
+!models/.gitkeep
+
+# Local capture / media (Phase 3+ privacy)
+storage/captures/
+storage/sessions/*
+!storage/sessions/.gitkeep
+storage/sessions/multiplayer/*
+!storage/sessions/multiplayer/.gitkeep
+storage/reports/
+!storage/reports/.gitkeep
+!storage/reports/rounds/.gitkeep
+!storage/reports/games/.gitkeep
+storage/reports/multiplayer/*
+!storage/reports/multiplayer/.gitkeep
+storage/report_metadata/
+!storage/report_metadata/.gitkeep
+storage/temp/
+!storage/temp/.gitkeep
+storage/database/*
+!storage/database/.gitkeep
+storage/preferences/ui_settings.json
+!storage/preferences/.gitkeep
+*.mp4
+*.avi
+*.mov
+
+# Packaging (keep packaging/*.spec and windows_build/specs tracked)
+/*.spec
+dist/
+build/
+
+# Windows build environment and generated artifacts
+windows_build/.venv/
+windows_build/build/*
+windows_build/dist/*
+windows_build/releases/*
+windows_build/logs/*
+!windows_build/build/.gitkeep
+!windows_build/dist/.gitkeep
+!windows_build/dist/**/.gitkeep
+!windows_build/dist/**/README.md
+!windows_build/releases/.gitkeep
+!windows_build/releases/README.md
+!windows_build/logs/.gitkeep
+
+# Do not commit generated Windows binaries into source control
+*.exe
+*.msi
+!windows_build/resources/app_icon.ico

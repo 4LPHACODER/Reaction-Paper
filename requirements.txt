@@ -1,0 +1,9 @@
+# Reaction Paper — Phase 1 runtime dependencies (Python 3.11)
+# OpenCV is provided transitively by mediapipe (opencv-contrib-python).
+# Do NOT also install opencv-python in this environment.
+mediapipe==1.2.3
+numpy==2.4.6
+PySide6>=6.12.1,<6.13
+python-dotenv==1.2.4
+Pillow==13.0.0
+reportlab==5.1.2

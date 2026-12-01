@@ -1,0 +1,56 @@
+Reaction Paper — Third-Party Notices (Windows packaging)
+========================================================
+
+This file summarizes major third-party components redistributed or used by
+Reaction Paper Windows builds. It is not legal advice. Consult each project's
+license text for full terms.
+
+Application
+-----------
+Reaction Paper source code is distributed under the terms of the repository
+LICENSE file (see project root).
+
+Python / PyInstaller
+--------------------
+- CPython runtime (PSF License)
+- PyInstaller bootloader (GPL with exception / packaging license terms as
+  published by the PyInstaller project)
+
+GUI
+---
+- PySide6 / Qt for Python (LGPL v3) — Qt libraries and plugins may be
+  redistributed under LGPL obligations. Source availability for LGPL
+  components must be respected for binary distributions.
+
+Computer vision / AI
+--------------------
+- MediaPipe (Apache License 2.0)
+- Face Landmarker model assets (see Google MediaPipe model terms / Apache 2.0
+  as published with the model distribution). Bundle only when redistribution
+  is permitted for your release channel.
+- OpenCV (Apache License 2.0) — typically via mediapipe wheels
+
+Numerics / imaging / PDF
+------------------------
+- NumPy (BSD)
+- Pillow (HPND / Pillow license)
+- ReportLab (BSD)
+
+Configuration
+-------------
+- python-dotenv (BSD)
+
+Audio
+-----
+- Qt Multimedia backends for playback
+- Bundled short WAV sound effects: see assets/sounds/README for originality notes
+- Witch Doctor / other commercial music: NOT redistributed by default Windows
+  packaging. Users may import a locally licensed file into
+  %LOCALAPPDATA%\ReactionPaper\music\. Do not redistribute copyrighted audio
+  without authorization.
+
+Unsigned binaries
+-----------------
+Windows builds produced by these scripts are not code-signed unless a
+separate signing step is performed. SmartScreen may warn for unsigned apps.
+Verify downloads using SHA256SUMS.txt when provided.

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="title">
+  <title id="title">Sad</title>
+  <circle cx="48" cy="48" r="44" fill="none" stroke="#60A5FA" stroke-width="4"/>
+  <circle cx="34" cy="42" r="5" fill="#60A5FA"/>
+  <circle cx="62" cy="42" r="5" fill="#60A5FA"/>
+  <path d="M68 64 Q48 50 28 64" fill="none" stroke="#60A5FA" stroke-width="4" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="title">
+  <title id="title">Angry</title>
+  <circle cx="48" cy="48" r="44" fill="none" stroke="#F43F5E" stroke-width="4"/>
+  <path d="M26 34 L38 42" stroke="#F43F5E" stroke-width="4" stroke-linecap="round"/>
+  <path d="M70 34 L58 42" stroke="#F43F5E" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="34" cy="46" r="5" fill="#F43F5E"/>
+  <circle cx="62" cy="46" r="5" fill="#F43F5E"/>
+  <path d="M32 66 Q48 58 64 66" fill="none" stroke="#F43F5E" stroke-width="4" stroke-linecap="round"/>
+</svg>

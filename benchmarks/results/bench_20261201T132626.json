@@ -1,0 +1,43 @@
+{
+  "timestamp_utc": "2026-12-01T13:26:25.866969+00:00",
+  "app_version": "1.0.0",
+  "system": {
+    "app_name": "Reaction Paper",
+    "app_version": "1.0.0",
+    "python_version": "3.11.18",
+    "python_implementation": "CPython",
+    "platform_system": "Linux",
+    "platform_release": "6.19.10-300.fc44.x86_64",
+    "platform_machine": "x86_64",
+    "platform_version": "#1 SMP PREEMPT_DYNAMIC Wed Mar 25 18:23:49 UTC 2026",
+    "cpu_count": 4,
+    "memory_rss_mb_approx": 108.05
+  },
+  "benchmarks": [
+    {
+      "kind": "simulated",
+      "label": "expression_classifier_loop",
+      "iterations": 5000,
+      "seconds": 0.5309,
+      "ops_per_sec": 9417.19,
+      "last_label": "neutral"
+    },
+    {
+      "kind": "simulated",
+      "label": "track_association_loop",
+      "iterations": 5000,
+      "seconds": 0.0792,
+      "ops_per_sec": 63095.42,
+      "iou_sample": 0.7964,
+      "cost_sample": 0.1335
+    },
+    {
+      "kind": "measured",
+      "label": "reportlab_tiny_pdf",
+      "seconds": 0.0069,
+      "output_bytes": 1380,
+      "path": "/home/alphacoder/4FUN/Reaction_Paper/benchmarks/results/micro_bench.pdf"
+    }
+  ],
+  "notes": "Webcam FPS is not measured here; classifier/association loops are simulated."
+}

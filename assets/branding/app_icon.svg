@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Reaction Paper icon</title>
+  <rect width="128" height="128" rx="28" fill="#0B0D12"/>
+  <rect x="20" y="28" width="72" height="88" rx="8" fill="#131722" stroke="#7C5CFC" stroke-width="4"/>
+  <circle cx="56" cy="64" r="18" fill="none" stroke="#22D3EE" stroke-width="4"/>
+  <circle cx="50" cy="60" r="3" fill="#F8FAFC"/>
+  <circle cx="62" cy="60" r="3" fill="#F8FAFC"/>
+  <path d="M48 72 Q56 80 64 72" fill="none" stroke="#FBBF24" stroke-width="3" stroke-linecap="round"/>
+  <path d="M88 36 L100 20 L100 52 Z" fill="#7C5CFC"/>
+  <circle cx="100" cy="20" r="8" fill="#FBBF24"/>
+</svg>

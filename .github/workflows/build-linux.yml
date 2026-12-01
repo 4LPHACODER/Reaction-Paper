@@ -1,0 +1,47 @@
+name: Build Linux
+
+# Note: CI uses ubuntu-latest, not Fedora. Qt/system libs may differ from Fedora dev
+# machines; treat CI artifacts as smoke-tested bundles, not distro-specific packages.
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install system libraries for Qt/PySide6
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libgl1-mesa-glx libglib2.0-0 libxkbcommon-x11-0 libxcb-icccm4 \
+            libxcb-image0 libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 \
+            libxcb-shape0 libxcb-xinerama0 libxcb-xfixes0 libsm6 libice6
+
+      - name: Setup venv and build
+        run: |
+          python3.11 -m venv .venv
+          . .venv/bin/activate
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dev.txt
+          python scripts/download_models.py
+          bash scripts/build_linux.sh
+
+      - name: Upload Linux bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: reaction-paper-linux-x86_64
+          path: |
+            dist/ReactionPaper/
+            dist/ReactionPaper-v*-linux-*.tar.gz
+            dist/SHA256SUMS.txt

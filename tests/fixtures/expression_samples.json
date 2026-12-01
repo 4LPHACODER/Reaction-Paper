@@ -1,0 +1,120 @@
+{
+  "note": "PRELIMINARY SYNTHETIC fixtures for offline metric smoke tests only.",
+  "samples": [
+    {
+      "id": "smile_1",
+      "expected": "smile",
+      "blendshapes": {
+        "mouthSmileLeft": 0.9,
+        "mouthSmileRight": 0.9,
+        "cheekSquintLeft": 0.5,
+        "cheekSquintRight": 0.5
+      }
+    },
+    {
+      "id": "smile_2",
+      "expected": "smile",
+      "blendshapes": {
+        "mouthSmileLeft": 0.75,
+        "mouthSmileRight": 0.8,
+        "cheekSquintLeft": 0.4,
+        "cheekSquintRight": 0.35
+      }
+    },
+    {
+      "id": "sad_1",
+      "expected": "sad",
+      "blendshapes": {
+        "mouthFrownLeft": 0.8,
+        "mouthFrownRight": 0.8,
+        "browInnerUp": 0.7
+      }
+    },
+    {
+      "id": "sad_2",
+      "expected": "sad",
+      "blendshapes": {
+        "mouthFrownLeft": 0.45,
+        "mouthFrownRight": 0.45,
+        "browInnerUp": 0.4,
+        "mouthLowerDownLeft": 0.3,
+        "mouthLowerDownRight": 0.3
+      }
+    },
+    {
+      "id": "scream_1",
+      "expected": "scream",
+      "blendshapes": {
+        "jawOpen": 0.95,
+        "mouthStretchLeft": 0.6,
+        "mouthStretchRight": 0.6,
+        "eyeWideLeft": 0.5,
+        "eyeWideRight": 0.5
+      }
+    },
+    {
+      "id": "scream_2",
+      "expected": "scream",
+      "blendshapes": {
+        "jawOpen": 0.85,
+        "mouthStretchLeft": 0.55,
+        "mouthStretchRight": 0.5,
+        "eyeWideLeft": 0.45,
+        "eyeWideRight": 0.4
+      }
+    },
+    {
+      "id": "angry_1",
+      "expected": "angry",
+      "blendshapes": {
+        "browDownLeft": 0.9,
+        "browDownRight": 0.9,
+        "eyeSquintLeft": 0.7,
+        "eyeSquintRight": 0.7,
+        "mouthPressLeft": 0.6,
+        "mouthPressRight": 0.6
+      }
+    },
+    {
+      "id": "angry_2",
+      "expected": "angry",
+      "blendshapes": {
+        "browDownLeft": 0.7,
+        "browDownRight": 0.75,
+        "eyeSquintLeft": 0.55,
+        "eyeSquintRight": 0.5,
+        "mouthPressLeft": 0.45,
+        "mouthPressRight": 0.5
+      }
+    },
+    {
+      "id": "neutral_1",
+      "expected": "neutral",
+      "blendshapes": {
+        "mouthSmileLeft": 0.05,
+        "mouthSmileRight": 0.05,
+        "jawOpen": 0.02
+      }
+    },
+    {
+      "id": "neutral_2",
+      "expected": "neutral",
+      "blendshapes": {
+        "mouthFrownLeft": 0.03,
+        "mouthFrownRight": 0.04,
+        "browDownLeft": 0.02
+      }
+    },
+    {
+      "id": "smile_near_sad",
+      "expected": "unknown",
+      "blendshapes": {
+        "mouthSmileLeft": 1.0,
+        "mouthSmileRight": 1.0,
+        "mouthFrownLeft": 1.0,
+        "mouthFrownRight": 1.0,
+        "browInnerUp": 1.0
+      }
+    }
+  ]
+}
