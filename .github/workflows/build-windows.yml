@@ -53,10 +53,12 @@ jobs:
           if ($mode -eq "onedir") { $m = "Onedir" }
           elseif ($mode -eq "onefile") { $m = "Onefile" }
           else { $m = "All" }
-          $args = @("-Mode", $m)
-          if ("${{ inputs.skip_tests }}" -eq "true") { $args += "-SkipTests" }
-          if ("${{ inputs.create_installer }}" -eq "true") { $args += "-CreateInstaller" }
-          & .\windows_build\build.ps1 @args
+          # Do not use $args: it is a reserved PowerShell automatic variable.
+          $extraSwitches = @()
+          if ("${{ inputs.skip_tests }}" -eq "true") { $extraSwitches += "-SkipTests" }
+          if ("${{ inputs.create_installer }}" -eq "true") { $extraSwitches += "-CreateInstaller" }
+          & .\windows_build\build.ps1 -Mode $m @extraSwitches
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Upload releases
         uses: actions/upload-artifact@v4
