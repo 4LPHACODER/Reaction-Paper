@@ -70,3 +70,25 @@ def test_verify_executable_rejects_non_pe(tmp_path: Path) -> None:
         text=True,
     )
     assert proc.returncode != 0
+
+
+def test_pyinstaller_excludes_do_not_break_runtime_imports() -> None:
+    """Regression: matplotlib was excluded but mediapipe's vision package imports it."""
+    root = Path(__file__).resolve().parents[1]
+    scripts = str(root / "windows_build" / "scripts")
+    sys.path.insert(0, scripts)
+    try:
+        import pyinstaller_common as pc
+    finally:
+        sys.path.remove(scripts)
+
+    # Everything the app transitively imports at startup must not be excluded.
+    required = {"matplotlib", "numpy", "cv2", "PIL", "PySide6", "mediapipe", "reportlab"}
+    assert not required & set(pc.EXCLUDES)
+
+
+def test_core_imports_health_check_passes() -> None:
+    from src.diagnostics.health_check import run_health_checks
+
+    rows = {name: (status, detail) for name, status, detail in run_health_checks()}
+    assert rows["core_imports"][0] == "PASS", rows["core_imports"]

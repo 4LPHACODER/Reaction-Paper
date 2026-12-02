@@ -78,6 +78,10 @@ def collect_bundle(
         "mediapipe.tasks.python",
         "mediapipe.tasks.python.vision",
         "mediapipe.tasks.python.vision.face_landmarker",
+        "mediapipe.tasks.python.vision.drawing_utils",
+        "matplotlib",
+        "matplotlib.pyplot",
+        "matplotlib.backends.backend_agg",
         "mediapipe.tasks.python.components.containers",
         "reportlab",
         "reportlab.pdfgen",
@@ -98,7 +102,9 @@ EXCLUDES = [
     "ruff",
     "pypdf",
     "tkinter",
-    "matplotlib",
+    # NOTE: do NOT exclude matplotlib. mediapipe.tasks.python.vision.drawing_utils
+    # does `import matplotlib.pyplot` at module level, and src.ai.face_detector
+    # imports mediapipe.tasks.python.vision, so the frozen app needs it.
     "IPython",
     "notebook",
     "scipy",
